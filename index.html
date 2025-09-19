@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Regalo para Yina</title>
+<style>
+  :root{
+    --bg-1:#f1f8ff; --bg-2:#e6f2ff; --accent:#3b82f6; --deep:#0b2a4a;
+  }
+  html,body{
+    height:100%;margin:0;display:flex;justify-content:center;align-items:center;
+    font-family:Inter, system-ui, Arial; background:linear-gradient(180deg,var(--bg-1),var(--bg-2));
+  }
+  .stage{position:relative;display:flex;align-items:center;justify-content:center;padding:12px}
+  .hearts-bg{position:absolute;inset:0;pointer-events:none;z-index:0}
+  .center{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px}
+  .hint{font-weight:700;color:var(--accent);display:flex;align-items:center;gap:6px;font-size:15px;text-align:center}
+  .pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 rgba(59,130,246,0.35);animation:ping 1.5s infinite}
+  @keyframes ping{0%{transform:scale(1);opacity:1}70%{transform:scale(2);opacity:0}100%{opacity:0}}
+
+  .bouquet-wrap{width:100%;max-width:400px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;position:relative}
+  svg.bouquet{width:100%;height:auto;cursor:pointer;animation:sway 4s ease-in-out infinite}
+  @keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(1.5deg)}}
+
+  /* envelope */
+  .envelope-wrap{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;width:100%;height:100%;pointer-events:none}
+  .envelope{opacity:0;transform:scale(.9);transition:.45s;pointer-events:auto;width:90%;max-width:500px;height:auto}
+  .envelope.show{opacity:1;transform:scale(1)}
+  .flap{transform-origin:center top;transition:.55s}
+  .flap.open{transform:rotateX(180deg)}
+  .letter{opacity:0;transform:translateY(10px);transition:.45s .15s}
+  .letter.show{opacity:1;transform:translateY(0)}
+
+  /* subtle flower sway animation */
+  .sway{animation:sway 4s ease-in-out infinite}
+  @keyframes sway{0%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}100%{transform:translateY(0) rotate(-1deg)}}
+
+  /* bloom split animation */
+  .flower-group{transition:transform .45s cubic-bezier(.2,.9,.2,1)}
+  .flower-group.open-left{transform:translateX(-30px) translateY(-8px) rotate(-6deg)}
+  .flower-group.open-right{transform:translateX(30px) translateY(-8px) rotate(6deg)}
+
+  .subnote{font-size:12px;color:rgba(11,42,74,0.85);text-align:center}
+
+  /* responsive */
+  @media (max-width:480px){
+    .hint{font-size:13px}
+    .subnote{font-size:11px}
+    text{font-size:12px!important}
+  }
+
+    html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    justify-content: center;  /* centra horizontal */
+    align-items: center;      /* centra vertical */
+    background: linear-gradient(180deg, #f1f8ff, #e6f2ff);
+  }
+
+  svg.bouquet {
+    display: block;
+    width: 420px;
+    height: auto;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <!-- corazones de fondo -->
+  <svg class="hearts-bg" viewBox="0 0 1200 800" preserveAspectRatio="none">
+    <defs>
+      <g id="heartSym">
+        <path d="M12 4.5C12 2.015 9.985 0 7.5 0 6.121 0 4.9.537 4 1.394 3.1.537 1.879 0 .5 0 -1.985 0-4 2.015-4 4.5c0 3.75 4 6.5 8 9.5 4-3 8-5.75 8-9.5z" fill="#a6c8ff" opacity="0.95"/>
+      </g>
+    </defs>
+    <use href="#heartSym" x="120" y="100" width="40" height="34" opacity="0.9">
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -50;0 0" dur="6s" repeatCount="indefinite"/>
+    </use>
+    <use href="#heartSym" x="400" y="200" width="28" height="24" opacity="0.7">
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -40;0 0" dur="8s" repeatCount="indefinite"/>
+    </use>
+    <use href="#heartSym" x="800" y="300" width="36" height="30" opacity="0.8">
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -60;0 0" dur="7s" repeatCount="indefinite"/>
+    </use>
+
+      </svg>
+
+        <div class="center">
+    <div class="hint"><div class="pulse-dot"></div><div>Has click en la pantalla Yina</div></div>
+    <div class="bouquet-wrap">
+      <!-- sobre -->
+      <div class="envelope-wrap" id="envelopeWrap">
+        <svg class="envelope" id="envelope" viewBox="0 0 320 220">
+          <defs>
+            <linearGradient id="envGrad" x1="0" x2="1">
+              <stop offset="0%" stop-color="#d9eeff"/><stop offset="100%" stop-color="#9fc9ff"/>
+            </linearGradient>
+          </defs>
+          <rect x="16" y="36" width="288" height="148" rx="12" fill="url(#envGrad)" />
+          <g id="flap" class="flap">
+            <path d="M16 36 L160 8 L304 36 L160 74 Z" fill="#2f7fe6"/>
+          </g>
+          <rect x="36" y="56" width="248" height="108" rx="6" fill="#ffffff"/>
+<g id="letterGroup" class="letter">
+<text x="50" y="90" font-size="10" fill="#0b2a4a" font-family="Arial, sans-serif">
+  <tspan x="50" dy="0" font-weight="bold">Para ti Yina ❤️</tspan>
+  <tspan x="50" dy="20">Aquí están las flores que tanto querías 🌻</tspan>
+  <tspan x="50" dy="20">Me alegra haberte conocido y espero que,</tspan>
+  <tspan x="50" dy="18">sigamos compartiendo risas y buenos momentos juntos.</tspan>
+  <tspan x="50" dy="15" font-style="italic">Att: Eddier</tspan>
+</text>
+
+
+
+
+        </svg>
+          </div>
+
+          <!-- Bouquet SVG (pure vector, reasonably detailed) -->
+      <svg class="bouquet" id="bouquet" viewBox="0 0 420 500">
+        <defs>
+          <linearGradient id="sunPetalGrad" x1="0" x2="1">
+            <stop offset="0%" stop-color="#fff7b8"/><stop offset="100%" stop-color="#ffd24a"/>
+          </linearGradient>
+          <radialGradient id="sunCenterGrad" cx="40%" cy="30%">
+            <stop offset="0%" stop-color="#ffe9b8"/><stop offset="40%" stop-color="#f0b84a"/><stop offset="100%" stop-color="#6b3d24"/>
+          </radialGradient>
+          <linearGradient id="stemGrad" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#4aa055"/><stop offset="100%" stop-color="#2f6d3b"/>
+          </linearGradient>
+        </defs>
+        <g transform="translate(210,200)">
+          <g id="petal">
+            <path d="M6 -88 C18 -78 42 -66 42 -38 C42 -8 22 4 6 18 C-10 4 -30 -8 -30 -38 C-30 -66 -6 -78 6 -88"
+                  fill="url(#sunPetalGrad)" stroke="#f1b24a" stroke-opacity="0.22"/>
+          </g>
+          <g>
+            <use href="#petal" transform="rotate(0)"/>
+            <use href="#petal" transform="rotate(22.5)"/>
+            <use href="#petal" transform="rotate(45)"/>
+            <use href="#petal" transform="rotate(67.5)"/>
+            <use href="#petal" transform="rotate(90)"/>
+            <use href="#petal" transform="rotate(112.5)"/>
+            <use href="#petal" transform="rotate(135)"/>
+            <use href="#petal" transform="rotate(157.5)"/>
+            <use href="#petal" transform="rotate(180)"/>
+            <use href="#petal" transform="rotate(202.5)"/>
+            <use href="#petal" transform="rotate(225)"/>
+            <use href="#petal" transform="rotate(247.5)"/>
+            <use href="#petal" transform="rotate(270)"/>
+            <use href="#petal" transform="rotate(292.5)"/>
+            <use href="#petal" transform="rotate(315)"/>
+            <use href="#petal" transform="rotate(337.5)"/>
+          </g>
+          <circle cx="0" cy="0" r="44" fill="url(#sunCenterGrad)"/>
+          <g opacity="0.55" fill="#3a281f">
+            <circle cx="-6" cy="-2" r="3"/><circle cx="8" cy="4" r="2.5"/>
+            <circle cx="-12" cy="8" r="2.3"/><circle cx="14" cy="-8" r="2.1"/>
+          </g>
+          <g transform="translate(0,60)">
+            <path d="M0 0 C6 36 8 110 6 160" stroke="url(#stemGrad)" stroke-width="12" fill="none"/>
+            <path d="M-4 36 C-40 18 -64 6 -70 -18 C-64 -10 -44 -2 -20 6"
+                  fill="#6fb56a" transform="translate(-10,24) rotate(-18)"/>
+            <path d="M4 36 C40 18 64 6 70 -18 C64 -10 44 -2 20 6"
+                  fill="#6fb56a" transform="translate(10,24) rotate(18)"/>
+          </g>
+        </g>
+      </svg>
+        </div>
+
+       
+
+    </div>
+  </div>
+
+<script>
+
+  const bouquet = document.getElementById('bouquet');
+  const envelope = document.getElementById('envelope');
+  const flap = document.getElementById('flap');
+  const letter = document.getElementById('letterGroup');
+  let abierto = false;
+
+  bouquet.addEventListener('click', () => {
+    if(!abierto){
+      envelope.classList.add('show');
+      setTimeout(()=> flap.classList.add('open'),200);
+      setTimeout(()=> letter.classList.add('show'),500);
+      abierto = true;
+    } else {
+      envelope.classList.remove('show');
+      flap.classList.remove('open');
+      letter.classList.remove('show');
+      abierto = false;
+    }
+  });
+  // Elements
+
+  function openEnvelope(){
+    // open visual: split flowers and show envelope with flap animation
+    leftGroup.classList.add('open-left')
+    rightGroup.classList.add('open-right')
+    centerBloom.style.transform = 'translateY(-18px) scale(0.98)'
+
+    envelopeWrap.setAttribute('aria-hidden','false')
+    envelope.classList.add('show')
+    // flip flap after small delay
+    setTimeout(()=>{ flap.classList.add('open') }, 220)
+    // reveal letter
+    setTimeout(()=>{ letterGroup.classList.add('show') }, 480)
+
+    opened = true
+  }
+
+  function closeEnvelope(){
+    leftGroup.classList.remove('open-left')
+    rightGroup.classList.remove('open-right')
+    centerBloom.style.transform = ''
+    flap.classList.remove('open')
+    letterGroup.classList.remove('show')
+    envelope.classList.remove('show')
+    envelopeWrap.setAttribute('aria-hidden','true')
+    opened = false
+  }
+
+  bouquet.addEventListener('click', ()=>{
+    if(!opened) openEnvelope(); else closeEnvelope();
+  })
+
+  // accessibility: keyboard
+  bouquet.setAttribute('tabindex','0')
+  bouquet.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); bouquet.click(); } })
+
+</script>
+</body>
+</html>
